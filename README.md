@@ -14,44 +14,36 @@ Ghost streamlines the process of managing your local DNS entries by providing a 
 
 ## Installation
 
-1. **Clone or download the script**:
+1. **Clone the repository**:
    ```bash
    git clone https://github.com/EpicNerdGuy/Ghost.git
    cd Ghost
-   # or download directly:
-   wget https://raw.githubusercontent.com/EpicNerdGuy/Ghost/main/ghost
-   # or curl -O https://raw.githubusercontent.com/EpicNerdGuy/Ghost/main/ghost
    ```
 
-2. **Make it executable**:
+2. **Install dependencies**:
    ```bash
-   chmod +x ghost
-   ```
-
-3. **Move to PATH (optional but recommended)**:
-   ```bash
-   sudo mv ghost /usr/local/bin/
+   pip install click
    ```
 
 ## Usage
 
 ### Basic Usage
 ```bash
-ghost <IP_ADDRESS> <HOSTNAME>
+python3 cli.py <IP_ADDRESS> <HOSTNAME>
 ```
 
 ### Examples
 ```bash
 # Add a local development server
-ghost 127.0.0.1 myapp.local
+sudo python3 cli.py 127.0.0.1 myapp.local
 
 # Add a remote server
-ghost 192.168.1.100 homeserver.lan
+sudo python3 cli.py 192.168.1.100 homeserver.lan
 
 # Add multiple subdomains (run multiple times)
-ghost 10.0.0.50 api.dev
-ghost 10.0.0.50 dashboard.dev
-ghost 10.0.0.50 admin.dev
+sudo python3 cli.py 10.0.0.50 api.dev
+sudo python3 cli.py 10.0.0.50 dashboard.dev
+sudo python3 cli.py 10.0.0.50 admin.dev
 ```
 
 ## Requirements
@@ -65,7 +57,7 @@ ghost 10.0.0.50 admin.dev
 ### Permissions
 Ghost requires root privileges to modify `/etc/hosts`. Run with `sudo`:
 ```bash
-sudo ghost 192.168.1.100 myserver.local
+sudo python3 cli.py 192.168.1.100 myserver.local
 ```
 
 ### Duplicate Entries
@@ -74,9 +66,9 @@ Ghost doesn't check for duplicate entries(YET). If you add the same IP/hostname 
 ### Multiple Hostnames for Same IP
 You can add multiple hostnames pointing to the same IP address:
 ```bash
-ghost 127.0.0.1 app.local
-ghost 127.0.0.1 api.local
-ghost 127.0.0.1 admin.local
+sudo python3 cli.py 127.0.0.1 app.local
+sudo python3 cli.py 127.0.0.1 api.local
+sudo python3 cli.py 127.0.0.1 admin.local
 ```
 
 When doing reverse DNS lookups, the system will return the **first** hostname it finds for that IP.
@@ -85,8 +77,8 @@ When doing reverse DNS lookups, the system will return the **first** hostname it
 
 ### Project Structure
 ```
-ghost/
-├── ghost           # Main executable script
+Ghost/
+├── cli.py          # Main Python script
 ├── README.md       # This file
 ```
 
@@ -108,7 +100,7 @@ Ghost provides clear error messages for common issues:
 ## Examples in Action
 
 ```bash
-$ sudo ghost 127.0.0.1 myapp.local
+$ sudo python3 cli.py 127.0.0.1 myapp.local
    ▄██████▄     ▄█    █▄     ▄██████▄     ▄████████     ███     
   ███    ███   ███    ███   ███    ███   ███    ███ ▀█████████▄ 
   ███    █▀    ███    ███   ███    ███   ███    █▀     ▀███▀▀██ 
@@ -140,6 +132,3 @@ If you encounter issues or have questions:
 2. Ensure you're running with proper permissions (`sudo`)
 3. Verify Python 3 and Click are installed
 4. Open an issue on [GitHub](https://github.com/EpicNerdGuy/Ghost/issues) with details
-
----
-
